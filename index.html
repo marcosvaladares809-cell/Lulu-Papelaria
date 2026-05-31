@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lulu Papelaria Personalizada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff9fb;
+            color: #333;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            background: #fff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(255,105,180,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo img { width: 55px; height: 55px; object-fit: contain; border-radius: 50%; }
+        .nav-logo span { font-family: 'Playfair Display', serif; font-size: 22px; color: #e91e8c; font-weight: 700; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #555; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #e91e8c; }
+        .nav-links .btn-pedido { background: #e91e8c; color: white !important; padding: 10px 20px; border-radius: 25px; transition: 0.3s !important; }
+        .nav-links .btn-pedido:hover { background: #c41678; transform: scale(1.05); }
+        .nav-admin { background: none; border: 1px solid #ddd; color: #999; padding: 8px 15px; border-radius: 20px; font-size: 12px; cursor: pointer; text-decoration: none; }
+        .nav-admin:hover { border-color: #e91e8c; color: #e91e8c; }
+
+        /* ── HERO CARROSSEL ── */
+        .hero {
+            position: relative;
+            height: 520px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe0f0, #fff0f8);
+        }
+        .hero-slides { display: flex; height: 100%; transition: transform 0.6s ease; }
+        .hero-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            gap: 60px;
+        }
+        .hero-texto { max-width: 500px; }
+        .hero-badge { background: #e91e8c; color: white; font-size: 12px; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 15px; font-weight: 600; letter-spacing: 1px; }
+        .hero-titulo { font-family: 'Playfair Display', serif; font-size: 42px; color: #2d2d2d; line-height: 1.2; margin-bottom: 15px; }
+        .hero-titulo span { color: #e91e8c; }
+        .hero-desc { color: #777; font-size: 15px; line-height: 1.7; margin-bottom: 25px; }
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-primary { background: #e91e8c; color: white; padding: 14px 28px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; }
+        .btn-primary:hover { background: #c41678; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,30,140,0.3); }
+        .btn-secondary { background: white; color: #e91e8c; padding: 14px 28px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; border: 2px solid #e91e8c; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+        .btn-secondary:hover { background: #ffe0f0; }
+        .hero-img { width: 320px; height: 320px; object-fit: cover; border-radius: 20px; box-shadow: 0 20px 50px rgba(233,30,140,0.2); }
+        .hero-placeholder { width: 320px; height: 320px; background: linear-gradient(135deg, #ffb3d9, #ff69b4); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+        .hero-nav { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+        .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(233,30,140,0.3); cursor: pointer; transition: 0.3s; }
+        .hero-dot.active { background: #e91e8c; width: 24px; border-radius: 4px; }
+        .hero-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 18px; color: #e91e8c; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: 0.3s; z-index: 10; }
+        .hero-arrow:hover { box-shadow: 0 6px 20px rgba(233,30,140,0.3); transform: translateY(-50%) scale(1.1); }
+        .hero-arrow.left { left: 20px; }
+        .hero-arrow.right { right: 20px; }
+        .promo-badge { background: #ff4757; color: white; font-size: 11px; padding: 3px 10px; border-radius: 15px; display: inline-block; margin-bottom: 10px; font-weight: 700; }
+
+        /* ── CATEGORIAS ── */
+        .section { padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
+        .section-titulo { font-family: 'Playfair Display', serif; font-size: 32px; color: #2d2d2d; margin-bottom: 8px; }
+        .section-sub { color: #999; font-size: 14px; margin-bottom: 35px; }
+        .linha-rosa { width: 50px; height: 3px; background: #e91e8c; border-radius: 2px; margin-bottom: 10px; }
+
+        .cats-grid { display: flex; gap: 15px; flex-wrap: wrap; }
+        .cat-chip {
+            background: white;
+            border: 2px solid #f0f0f0;
+            padding: 12px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cat-chip:hover, .cat-chip.active { border-color: #e91e8c; color: #e91e8c; background: #fff0f8; }
+
+        /* ── PRODUTOS ── */
+        .produtos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; margin-top: 25px; }
+        .produto-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .produto-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(233,30,140,0.15); }
+        .produto-img { width: 100%; height: 220px; object-fit: cover; background: linear-gradient(135deg, #ffe0f0, #ffb3d9); display: flex; align-items: center; justify-content: center; font-size: 60px; }
+        .produto-img img { width: 100%; height: 100%; object-fit: cover; }
+        .produto-info { padding: 18px; }
+        .produto-cat { font-size: 11px; color: #e91e8c; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+        .produto-nome { font-weight: 600; font-size: 15px; color: #2d2d2d; margin-bottom: 6px; }
+        .produto-desc { font-size: 13px; color: #999; margin-bottom: 12px; line-height: 1.5; }
+        .produto-footer { display: flex; justify-content: space-between; align-items: center; }
+        .produto-preco { font-size: 18px; font-weight: 700; color: #e91e8c; }
+        .produto-preco-old { font-size: 12px; color: #bbb; text-decoration: line-through; display: block; }
+        .btn-pedir { background: #e91e8c; color: white; border: none; padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn-pedir:hover { background: #c41678; }
+        .tag-promo { position: absolute; top: 12px; right: 12px; background: #ff4757; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; }
+        .tag-novo { position: absolute; top: 12px; left: 12px; background: #2ed573; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; }
+
+        /* ── CALENDÁRIO ── */
+        .calendario-section { background: linear-gradient(135deg, #fff0f8, #ffe0f0); padding: 60px 40px; }
+        .calendario-inner { max-width: 1000px; margin: 0 auto; display: flex; gap: 40px; flex-wrap: wrap; }
+        .cal-box { flex: 1; min-width: 320px; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 8px 30px rgba(233,30,140,0.1); }
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .cal-mes { font-family: 'Playfair Display', serif; font-size: 20px; color: #2d2d2d; }
+        .cal-nav-btn { background: #ffe0f0; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; color: #e91e8c; font-size: 16px; transition: 0.3s; }
+        .cal-nav-btn:hover { background: #e91e8c; color: white; }
+        .cal-dias-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; }
+        .cal-dia-semana { text-align: center; font-size: 11px; font-weight: 600; color: #bbb; text-transform: uppercase; padding: 5px; }
+        .cal-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+        .cal-dia { text-align: center; padding: 8px 4px; border-radius: 8px; cursor: pointer; font-size: 13px; transition: 0.3s; border: 2px solid transparent; }
+        .cal-dia:hover:not(.vazio):not(.passado) { background: #ffe0f0; border-color: #e91e8c; color: #e91e8c; }
+        .cal-dia.selecionado { background: #e91e8c; color: white; border-color: #e91e8c; }
+        .cal-dia.passado { color: #ddd; cursor: not-allowed; }
+        .cal-dia.hoje { border-color: #e91e8c; color: #e91e8c; font-weight: 700; }
+        .cal-dia.vazio { cursor: default; }
+        .cal-dia.ocupado { background: #ffe0f0; color: #e91e8c; }
+        .pedido-box { flex: 1; min-width: 300px; }
+        .pedido-titulo { font-family: 'Playfair Display', serif; font-size: 24px; color: #2d2d2d; margin-bottom: 20px; }
+        .pedido-campo { margin-bottom: 15px; }
+        .pedido-campo label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+        .pedido-campo input, .pedido-campo select, .pedido-campo textarea {
+            width: 100%; padding: 12px 16px; border: 2px solid #f0f0f0; border-radius: 10px;
+            font-family: 'Poppins', sans-serif; font-size: 14px; color: #333;
+            transition: 0.3s; outline: none; background: white;
+        }
+        .pedido-campo input:focus, .pedido-campo select:focus, .pedido-campo textarea:focus { border-color: #e91e8c; }
+        .data-selecionada-display { background: #fff0f8; border: 2px solid #e91e8c; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #e91e8c; font-weight: 600; }
+
+        /* ── WHATSAPP FLOAT ── */
+        .wpp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 6px 20px rgba(37,211,102,0.4); transition: 0.3s; z-index: 999; animation: pulse 2s infinite; }
+        .wpp-float:hover { transform: scale(1.1); }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 6px 20px rgba(37,211,102,0.4); } 50% { box-shadow: 0 6px 30px rgba(37,211,102,0.7); } }
+
+        /* ── MODAL PRODUTO ── */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.open { display: flex; }
+        .modal { background: white; border-radius: 20px; max-width: 550px; width: 100%; padding: 35px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: #f0f0f0; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 18px; color: #555; }
+        .modal-img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; background: linear-gradient(135deg, #ffe0f0, #ffb3d9); display: flex; align-items: center; justify-content: center; font-size: 80px; }
+        .modal-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+        /* ── FOOTER ── */
+        footer { background: #2d2d2d; color: #aaa; padding: 50px 40px 20px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 24px; color: #e91e8c; margin-bottom: 10px; }
+        .footer-desc { font-size: 13px; line-height: 1.7; }
+        .footer-titulo { color: white; font-weight: 600; font-size: 14px; margin-bottom: 15px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 8px; }
+        .footer-links a { color: #aaa; text-decoration: none; font-size: 13px; transition: 0.3s; }
+        .footer-links a:hover { color: #e91e8c; }
+        .footer-bottom { border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 12px; color: #666; }
+        .footer-bottom a { color: #e91e8c; text-decoration: none; }
+        .social-links { display: flex; gap: 12px; margin-top: 15px; }
+        .social-link { width: 38px; height: 38px; background: #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #aaa; text-decoration: none; font-size: 16px; transition: 0.3s; }
+        .social-link:hover { background: #e91e8c; color: white; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            .nav-links { display: none; }
+            .hero { height: auto; }
+            .hero-slide { flex-direction: column; padding: 30px 20px; gap: 30px; }
+            .hero-titulo { font-size: 28px; }
+            .hero-img, .hero-placeholder { width: 100%; height: 220px; }
+            .section { padding: 40px 20px; }
+            .calendario-section { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#" class="nav-logo">
+        <img src="logo.jpeg" alt="Lulu" onerror="this.style.display='none'">
+        <span class="logo-main">LuLu </span>
+        <span>Papelaria Personalizada</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#calendario">Encomendas</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#calendario" class="btn-pedido"><i class="fa fa-calendar"></i> Fazer Pedido</a></li>
+    </ul>
+    <a href="admin.html" class="nav-admin">⚙️ Admin</a>
+</nav>
+
+<!-- HERO CARROSSEL -->
+<div class="hero">
+    <button class="hero-arrow left" onclick="moverSlide(-1)">‹</button>
+    <div class="hero-slides" id="heroSlides"></div>
+    <button class="hero-arrow right" onclick="moverSlide(1)">›</button>
+    <div class="hero-nav" id="heroDots"></div>
+</div>
+
+<!-- CATEGORIAS -->
+<div class="section" id="produtos">
+    <div class="linha-rosa"></div>
+    <h2 class="section-titulo">Nossos Produtos</h2>
+    <p class="section-sub">Personalizados com amor para o seu momento especial</p>
+
+    <div class="cats-grid" id="categoriasChips"></div>
+    <div class="produtos-grid" id="produtosGrid"></div>
+</div>
+
+<!-- CALENDÁRIO DE ENCOMENDAS -->
+<div class="calendario-section" id="calendario">
+    <div class="calendario-inner">
+        <div class="cal-box">
+            <div class="cal-header">
+                <button class="cal-nav-btn" onclick="mudarMes(-1)">‹</button>
+                <span class="cal-mes" id="calMes"></span>
+                <button class="cal-nav-btn" onclick="mudarMes(1)">›</button>
+            </div>
+            <div class="cal-dias-semana">
+                <div class="cal-dia-semana">Dom</div>
+                <div class="cal-dia-semana">Seg</div>
+                <div class="cal-dia-semana">Ter</div>
+                <div class="cal-dia-semana">Qua</div>
+                <div class="cal-dia-semana">Qui</div>
+                <div class="cal-dia-semana">Sex</div>
+                <div class="cal-dia-semana">Sáb</div>
+            </div>
+            <div class="cal-dias" id="calDias"></div>
+        </div>
+
+        <div class="pedido-box">
+            <h2 class="pedido-titulo">🎀 Fazer Encomenda 🎀</h2>
+            <div class="pedido-campo">
+                <label>📅 Data Selecionada</label>
+                <div class="data-selecionada-display" id="dataDisplay">Selecione uma data no calendário</div>
+            </div>
+            <div class="pedido-campo">
+                <label>👤 Seu Nome</label>
+                <input type="text" id="pedNome" placeholder="Como posso te chamar?">
+            </div>
+            <div class="input-box">
+                <label>📱 WhatsApp</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="codigo-pais" name="codigo-pais" style="padding: 10px; border-radius: 5px; border: 1px solid #ccc; background-color: white;">
+            <option value="+351" selected>Portugal (+351)</option>  
+            <option value="+34">Espanha (+34)</option>
+            <option value="+34">França (+33)</option>
+            <option value="+34">Inglaterra(+44)</option>            
+            <option value="+55">Brasil (+55)</option>
+            <option value="244">🇦🇴 Angola (+244)</option>
+        <option value="258">🇲🇿 Moçambique (+258)</option>
+        </select>
+        <input type="tel" id="tel" placeholder="(351) 9XXXX-XXXX" style="flex: 1; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+    </div>
+</div>      
+            <div class="pedido-campo">
+                <label>🎀 Produto Desejado</label>
+                <select id="pedProduto">
+                    <option value="">Selecione um produto...</option>
+                </select>
+            </div>
+            <div class="pedido-campo">
+                <label>🎨 Cor Pretendida</label>
+                <input type="text" id="pedCor" placeholder="Ex: Rosa, Azul, Dourado...">
+            </div>
+            <div class="pedido-campo">
+                <label>📏 Tamanho / Quantidade</label>
+                <input type="text" id="pedTamanho" placeholder="Ex: A4, 10cm, Kit com 10 unidades...">
+            </div>
+            <div class="pedido-campo">
+                <label>✏️ Personalização / Detalhes</label>
+                <textarea id="pedDetalhes" rows="3" placeholder="Nome, tema, personagem, texto..."></textarea>
+            </div>
+            <!-- MEIOS DE PAGAMENTO -->
+            <div id="secao-pagamentos" style="display:none;margin-bottom:15px;">
+                <div style="font-size:13px;font-weight:600;color:#555;margin-bottom:10px;">💳 Meios de Pagamento Aceites:</div>
+                <div id="pagamentos-display" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+            <button class="btn-primary" style="width:100%;justify-content:center;" onclick="enviarPedido()">
+                <i class="fab fa-whatsapp"></i> Enviar Pedido pelo WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SOBRE -->
+<div class="section" id="sobre" style="text-align:center; max-width:700px;">
+    <div class="linha-rosa" style="margin:0 auto 10px auto;"></div>
+    <h2 class="section-titulo">Feito com Amor ✨</h2>
+    <p style="color:#777; font-size:15px; line-height:1.8; margin-top:10px;">
+        A Lulu Papelaria Personalizada cria peças únicas para os momentos mais especiais da sua vida. 
+        Topos de bolo, agendas, convites, caixinhas e muito mais — tudo personalizado com carinho e dedicação.
+    </p>
+    <div style="display:flex; gap:30px; justify-content:center; margin-top:35px; flex-wrap:wrap;">
+        <div style="text-align:center;">
+            <div style="font-size:36px; font-weight:700; color:#e91e8c; font-family:'Playfair Display',serif;">500+</div>
+            <div style="font-size:13px; color:#999;">Clientes Felizes</div>
+        </div>
+        <div style="text-align:center;">
+            <div style="font-size:36px; font-weight:700; color:#e91e8c; font-family:'Playfair Display',serif;">100%</div>
+            <div style="font-size:13px; color:#999;">Personalizado</div>
+        </div>
+        <div style="text-align:center;">
+            <div style="font-size:36px; font-weight:700; color:#e91e8c; font-family:'Playfair Display',serif;">5⭐</div>
+            <div style="font-size:13px; color:#999;">Avaliação</div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PRODUTO -->
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModal(event)">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModalBtn()">✕</button>
+        <div class="modal-img" id="modalImg"></div>
+        <div class="modal-cat" id="modalCat" style="font-size:11px;color:#e91e8c;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;"></div>
+        <h2 id="modalNome" style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:10px;"></h2>
+        <p id="modalDesc" style="color:#777;font-size:14px;line-height:1.7;margin-bottom:15px;"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <div>
+                <span id="modalPrecoOld" style="font-size:13px;color:#bbb;text-decoration:line-through;display:block;"></span>
+                <span id="modalPreco" style="font-size:26px;font-weight:700;color:#e91e8c;"></span>
+            </div>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="pedirEsteproduto()">
+            <i class="fab fa-whatsapp"></i> Quero Este Produto
+        </button>
+    </div>
+</div>
+
+<!-- FLOAT WHATSAPP -->
+<a href="https://wa.me/351934411167" target="_blank" class="wpp-float" title="Falar no WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-logo">Lulu Papelaria</div>
+            <p class="footer-desc">Papelaria personalizada com amor para os seus momentos especiais.</p>
+            <div class="social-links">
+                <a href="https://wa.me/351411167" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div>
+            <div class="footer-titulo">Produtos</div>
+            <ul class="footer-links">
+                <li><a href="#">Topos de Bolo</a></li>
+                <li><a href="#">Agendas</a></li>
+                <li><a href="#">Convites</a></li>
+                <li><a href="#">Caixinhas</a></li>
+                <li><a href="#">Lembranças</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-titulo">Contacto</div>
+            <ul class="footer-links">
+                <li><a href="https://wa.me/351934411167">📱 934 411 167  </a></li>
+                <li><a href="#">📍 Baixa da Banheira ( Setubal )</a></li>
+                <li><a href="#">⏰ Seg–Sáb, 9h–18h</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        Desenvolvido por <a href="https://wa.me/351936707337" target="_blank">Marcos Ribeiro</a> | 
+        &copy; 2026 | Portfólio de Análise e Desenvolvimento de Sistemas (ADS) - Código Protegido
+    </div>
+</footer>
+
+<script>
+const WPP_NUM = "351934411167";
+let produtoModal = null;
+let dataSelecionada = null;
+let calAno, calMes;
+
+// ── DADOS DOS PRODUTOS (geridos pelo admin) ──
+function getProdutos() {
+    const padrao = [
+        { id:1, nome:"Topo de Bolo Personalizado", cat:"Topo de Bolo", desc:"Topo de bolo personalizado com nome e tema à sua escolha. Feito em papel de alta qualidade.", preco:"R$ 35,00", precoNum:35, precoOld:"", img:"1.jpeg", promo:false, novo:true, destaque:true },
+        { id:2, nome:"Agenda Personalizada A5", cat:"Agenda", desc:"Agenda personalizada com capa exclusiva. Ideal para organizar seu dia a dia com estilo.", preco:"R$ 45,00", precoNum:45, precoOld:"R$ 60,00", img:"2.jpeg", promo:true, novo:false, destaque:true },
+        { id:3, nome:"Convite Digital + Impresso", cat:"Convites", desc:"Convite personalizado digital e impresso para festas, batizados, aniversários e mais.", preco:"R$ 25,00", precoNum:25, precoOld:"", img:"3.jpeg", promo:false, novo:false, destaque:false },
+        { id:4, nome:"Caixinha Surpresa", cat:"Caixinhas", desc:"Caixinha personalizada para lembranças e presentes. Tema e cores à sua escolha.", preco:"R$ 18,00", precoNum:18, precoOld:"", img:"4.jpeg", promo:false, novo:true, destaque:false },
+        { id:5, nome:"Lembrança de Festa", cat:"Lembranças", desc:"Lembrancinhas personalizadas para festas infantis e adultas. Kit com 10 unidades.", preco:"R$ 50,00", precoNum:50, precoOld:"R$ 65,00", img:"5.jpeg", promo:true, novo:false, destaque:true },
+        { id:6, nome:"Topo de Bolo Premium", cat:"Topo de Bolo", desc:"Topo de bolo premium com acabamento em acrílico e detalhes dourados.", preco:"R$ 55,00", precoNum:55, precoOld:"", img:"6.jpeg", promo:false, novo:false, destaque:false },
+        { id:7, nome:"Kit Festa Completo", cat:"Convites", desc:"Kit completo com convite, topo de bolo e lembrancinhas no mesmo tema.", preco:"R$ 120,00", precoNum:120, precoOld:"R$ 150,00", img:"7.jpeg", promo:true, novo:false, destaque:true },
+        { id:8, nome:"Caixinha Milk", cat:"Caixinhas", desc:"Caixinha no formato milk personalizada. Perfeita para doces e lembranças.", preco:"R$ 22,00", precoNum:22, precoOld:"", img:"8.jpeg", promo:false, novo:true, destaque:false },
+    ];
+    const guardados = localStorage.getItem('luluProdutos');
+    return guardados ? JSON.parse(guardados) : padrao;
+}
+
+// ── CARROSSEL HERO ──
+let slideAtual = 0;
+let slidesData = [];
+
+function buildHero() {
+    const produtos = getProdutos();
+    // Mais vendidos primeiro, depois destaques
+    const maisVendidos = getMaisVendidos();
+    const ordenados = [...produtos].sort((a,b) => (maisVendidos.indexOf(b.id) - maisVendidos.indexOf(a.id)));
+    const destaques = ordenados.filter(p => p.destaque || p.promo || maisVendidos.includes(p.id)).slice(0, 5);
+    if (destaques.length === 0) {
+        document.querySelector('.hero').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:15px;background:linear-gradient(135deg,#ffe0f0,#fff0f8);"><div style="font-size:80px;">🎀</div><h2 style="font-family:Playfair Display,serif;color:#e91e8c;font-size:32px;">Lulu Papelaria</h2><p style="color:#999;">Papelaria personalizada com amor</p></div>';
+        return;
+    }
+    slidesData = destaques;
+    const track = document.getElementById('heroSlides');
+    const dots = document.getElementById('heroDots');
+    track.innerHTML = '';
+    dots.innerHTML = '';
+
+    destaques.forEach((p, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'hero-slide';
+        slide.style.background = i % 2 === 0 
+            ? 'linear-gradient(135deg, #ffe0f0, #fff0f8)' 
+            : 'linear-gradient(135deg, #fff0f8, #ffe8f5)';
+        slide.innerHTML = `
+            <div class="hero-texto">
+                ${p.promo ? '<span class="promo-badge">🔥 PROMOÇÃO</span>' : '<span class="hero-badge">✨ DESTAQUE</span>'}
+                <h1 class="hero-titulo">${p.nome.replace(' ', '<br><span>')}${p.nome.includes(' ') ? '</span>' : ''}</h1>
+                <p class="hero-desc">${p.desc}</p>
+                <div class="hero-btns">
+                    <button class="btn-primary" onclick="abrirModal(${p.id})"><i class="fas fa-eye"></i> Ver Detalhes</button>
+                    <a href="#calendario" class="btn-secondary"><i class="fas fa-calendar"></i> Encomendar</a>
+                </div>
+            </div>
+            <div class="hero-placeholder">🎀</div>
+        `;
+        track.appendChild(slide);
+
+        const dot = document.createElement('div');
+        dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => irSlide(i);
+        dots.appendChild(dot);
+    });
+
+    if (destaques.length > 1) {
+        setInterval(() => moverSlide(1), 4000);
+    }
+}
+
+function moverSlide(dir) {
+    slideAtual = (slideAtual + dir + slidesData.length) % slidesData.length;
+    irSlide(slideAtual);
+}
+
+function irSlide(i) {
+    slideAtual = i;
+    document.getElementById('heroSlides').style.transform = `translateX(-${i * 100}%)`;
+    document.querySelectorAll('.hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+}
+
+// ── CATEGORIAS E PRODUTOS ──
+let catAtiva = 'Todos';
+
+function buildCategorias() {
+    const produtos = getProdutos();
+    const catsConfig = getCategorias();
+    const catsComProdutos = ['Todos', ...new Set(produtos.map(p => p.cat))];
+    const cats = ['Todos', ...catsConfig.filter(c => true)];
+    const container = document.getElementById('categoriasChips');
+    const icons = { 'Todos':'🎀', 'Topo de Bolo':'🎂', 'Agenda':'📓', 'Convites':'💌', 'Caixinhas':'🎁', 'Lembranças':'✨', 'Promoções':'🔥' };
+    container.innerHTML = cats.map(c => 
+        `<div class="cat-chip ${c === catAtiva ? 'active' : ''}" onclick="filtrarCat('${c}')">${icons[c]||'🎀'} ${c}</div>`
+    ).join('');
+
+    // Popular select do pedido
+    const sel = document.getElementById('pedProduto');
+    sel.innerHTML = '<option value="">Selecione um produto...</option>' + 
+        produtos.map(p => `<option value="${p.nome}">${p.nome} - ${p.preco}</option>`).join('');
+}
+
+function filtrarCat(cat) {
+    catAtiva = cat;
+    buildCategorias();
+    buildProdutos();
+}
+
+function buildProdutos() {
+    const produtos = getProdutos();
+    const filtrados = catAtiva === 'Todos' ? produtos : produtos.filter(p => p.cat === catAtiva);
+    const grid = document.getElementById('produtosGrid');
+    if (filtrados.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#bbb;"><div style="font-size:50px;margin-bottom:15px;">🎀</div><p style="font-size:16px;">Em breve novos produtos!</p></div>';
+        return;
+    }
+    grid.innerHTML = filtrados.map(p => `
+        <div class="produto-card" onclick="abrirModal(${p.id})">
+            ${p.promo ? '<span class="tag-promo">🔥 Promo</span>' : ''}
+            ${p.novo ? '<span class="tag-novo">✨ Novo</span>' : ''}
+            <div class="produto-img"><img src="${p.img}" alt="${p.nome}" onerror="this.parentElement.innerHTML='🎀'"></div>
+            <div class="produto-info">
+                <div class="produto-cat">${p.cat}</div>
+                <div class="produto-nome">${p.nome}</div>
+                <div class="produto-desc">${p.desc}</div>
+                <div class="produto-footer">
+                    <div>
+                        ${p.precoOld ? `<span class="produto-preco-old">${p.precoOld}</span>` : ''}
+                        <span class="produto-preco">${p.preco}</span>
+                    </div>
+                    <button class="btn-pedir" onclick="event.stopPropagation();pedirDireto(${p.id})">Pedir</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ── MODAL ──
+function abrirModal(id) {
+    const p = getProdutos().find(x => x.id === id);
+    if (!p) return;
+    produtoModal = p;
+    document.getElementById('modalCat').textContent = p.cat;
+    document.getElementById('modalNome').textContent = p.nome;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPreco').textContent = p.preco;
+    document.getElementById('modalPrecoOld').textContent = p.precoOld || '';
+    const imgDiv = document.getElementById('modalImg');
+    imgDiv.innerHTML = `<img src="${p.img}" alt="${p.nome}" onerror="this.parentElement.innerHTML='🎀'" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
+    document.getElementById('modalOverlay').classList.add('open');
+}
+
+function fecharModal(e) { if (e.target === document.getElementById('modalOverlay')) fecharModalBtn(); }
+function fecharModalBtn() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+function pedirEsteproduct() {
+    if (!produtoModal) return;
+    document.getElementById('pedProduto').value = produtoModal.nome;
+    fecharModalBtn();
+    document.getElementById('calendario').scrollIntoView({ behavior: 'smooth' });
+}
+function pedirEsteproduct() { pedirEsteproduct(); }
+
+function pedirDireto(id) {
+    const p = getProdutos().find(x => x.id === id);
+    if (!p) return;
+    const msg = `Olá! Tenho interesse no produto: *${p.nome}* (${p.preco})\n\nPoderia me dar mais informações? 😊`;
+    window.open(`https://wa.me/${WPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ── CALENDÁRIO ──
+function initCalendario() {
+    const hoje = new Date();
+    calAno = hoje.getFullYear();
+    calMes = hoje.getMonth();
+    renderCalendario();
+}
+
+function mudarMes(dir) {
+    calMes += dir;
+    if (calMes > 11) { calMes = 0; calAno++; }
+    if (calMes < 0) { calMes = 11; calAno--; }
+    renderCalendario();
+}
+
+function renderCalendario() {
+    const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    document.getElementById('calMes').textContent = `${meses[calMes]} ${calAno}`;
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    const primeiroDia = new Date(calAno, calMes, 1).getDay();
+    const diasNoMes = new Date(calAno, calMes + 1, 0).getDate();
+    const container = document.getElementById('calDias');
+    container.innerHTML = '';
+
+    for (let i = 0; i < primeiroDia; i++) {
+        const div = document.createElement('div');
+        div.className = 'cal-dia vazio';
+        container.appendChild(div);
+    }
+
+    const disp = getDisp();
+    const enc = getEnc();
+    const lim = getLim();
+    for (let d = 1; d <= diasNoMes; d++) {
+        const data = new Date(calAno, calMes, d);
+        const div = document.createElement('div');
+        const dataStr = `${calAno}-${String(calMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const isDisp = disp[dataStr] === true;
+        const nEnc = enc[dataStr] || 0;
+        const isCheio = nEnc >= lim;
+        let classes = 'cal-dia';
+        if (data < hoje) classes += ' passado';
+        else if (!isDisp) classes += ' passado'; // bloqueado aparece como não disponível
+        else if (isCheio) classes += ' passado'; // cheio aparece como não disponível
+        else if (data.toDateString() === hoje.toDateString()) classes += ' hoje';
+        if (dataSelecionada === dataStr) classes += ' selecionado';
+        div.className = classes;
+        div.textContent = d;
+        if (data >= hoje && isDisp && !isCheio) {
+            div.onclick = () => selecionarData(dataStr, d);
+        }
+        container.appendChild(div);
+    }
+}
+
+function selecionarData(dataStr, dia) {
+    dataSelecionada = dataStr;
+    const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    document.getElementById('dataDisplay').textContent = `${dia} de ${meses[calMes]} de ${calAno}`;
+    renderCalendario();
+}
+
+// ── ENVIAR PEDIDO ──
+function enviarPedido() {
+    const nome = document.getElementById('nome').value.trim();
+    const codigoPais = document.getElementById('codigo-pais').value;
+    const telInput = document.getElementById('tel').value.trim();
+    const telApenasNumeros = telInput.replace(/\D/g, '');
+    const telCompleto = codigoPais + telApenasNumeros;
+    if (!nome || !telInput) {
+        alert("Por favor preencha todos os campos obrigatórios!");
+        return;
+    }
+
+    }
+
+    const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    const [ano, mes, dia] = dataSelecionada.split('-');
+    const dataFormatada = `${dia} de ${meses[parseInt(mes)-1]} de ${ano}`;
+
+    // Montar info de pagamento
+    const meiosPag = [
+        { key:'Iban', icon:'🏦', label:'IBAN' },
+        { key:'Mbway', icon:'📱', label:'MBWay' },
+        { key:'Pix', icon:'⚡', label:'Pix' },
+        { key:'Dinheiro', icon:'💵', label:'Entrega' }
+    ].filter(m => localStorage.getItem(`lulu${m.key}Ativo`) === '1')
+     .map(m => `${m.icon} ${m.label}`)
+     .join(' | ') || 'A combinar';
+
+    const cor = document.getElementById('pedCor').value.trim();
+    const tamanho = document.getElementById('pedTamanho').value.trim();
+    const pedidoID = gerarPedidoID();
+
+    // Guardar pedido no sistema do admin
+    const pedidos = JSON.parse(localStorage.getItem('luluPedidos')||'[]');
+    pedidos.push({
+        id: pedidoID,
+        nome, tel, produto,
+        dataPedida: dataFormatada,
+        cor, tamanho,
+        detalhes: detalhes||'',
+        status: 'novo',
+        data: new Date().toLocaleDateString('pt-BR')
+    });
+    localStorage.setItem('luluPedidos', JSON.stringify(pedidos));
+
+    // Registar encomenda no calendário
+    const encCal = getEnc();
+    encCal[dataSelecionada] = (encCal[dataSelecionada]||0) + 1;
+    localStorage.setItem('luluEncCal', JSON.stringify(encCal));
+
+    const msg = `🎀 *NOVO PEDIDO - Lulu Papelaria*\n\n🆔 *ID do Pedido:* #${pedidoID}\n\n👤 *Nome:* ${nome}\n📱 *Contacto:* ${tel}\n🎂 *Produto:* ${produto}\n📅 *Data Pretendida:* ${dataFormatada}\n${cor?'🎨 *Cor:* '+cor+'\n':''}${tamanho?'📏 *Tamanho/Qtd:* '+tamanho+'\n':''}✏️ *Detalhes:* ${detalhes || 'Nenhum detalhe adicional'}\n💳 *Pagamento:* ${meiosPag}\n\n_Guarda o teu ID de pedido: #${pedidoID}_`;
+    window.open(`https://wa.me/${WPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+    
+    // Mostrar confirmação ao cliente
+    alert(`✅ Pedido enviado com sucesso!\n\n🆔 O teu ID de pedido é:\n#${pedidoID}\n\nGuarda este código para acompanhar o teu pedido!`);
+}
+
+// ── PAGAMENTOS PÚBLICOS ──
+function carregarPagamentosPublicos() {
+    const meios = [
+        { key:'Iban', icon:'🏦', label:'Transferência / IBAN' },
+        { key:'Mbway', icon:'📱', label:'MBWay' },
+        { key:'Pix', icon:'⚡', label:'Pix' },
+        { key:'Dinheiro', icon:'💵', label:'Pagamento na Entrega' }
+    ];
+    const ativos = meios.filter(m => localStorage.getItem(`lulu${m.key}Ativo`) === '1');
+    const secao = document.getElementById('secao-pagamentos');
+    const display = document.getElementById('pagamentos-display');
+    if (!secao || !display) return;
+    if (ativos.length > 0) {
+        secao.style.display = 'block';
+        display.innerHTML = ativos.map(m => {
+            const val = localStorage.getItem(`lulu${m.key}`) || '';
+            const nome = localStorage.getItem(`lulu${m.key}Nome`) || '';
+            return `<div style="background:#fff0f8;border:1px solid #ffb3d9;border-radius:8px;padding:10px 14px;font-size:13px;">
+                ${m.icon} <strong>${m.label}</strong>${val ? ': <span style="color:#e91e8c;">' + val + '</span>' : ''}${nome ? ' — ' + nome : ''}
+            </div>`;
+        }).join('');
+    }
+}
+
+// ── INIT ──
+buildHero();
+buildCategorias();
+buildProdutos();
+initCalendario();
+carregarPagamentosPublicos();
+
+// Função global para modal
+window.pedirEsteproduct = function() {
+    if (!produtoModal) return;
+    document.getElementById('pedProduto').value = produtoModal.nome;
+    fecharModalBtn();
+    document.getElementById('calendario').scrollIntoView({ behavior: 'smooth' });
+};
+</script>
+
+</body>
+</html>

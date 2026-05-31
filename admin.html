@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - LuLu Papelaria Personalizada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins',sans-serif;background:#fff9fb;color:#333}
+        #tela-login{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#ffe0f0,#fff0f8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+        .login-card{background:white;border-radius:24px;padding:40px 35px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(233,30,140,.15);text-align:center;max-height:92vh;overflow-y:auto}
+        .login-logo{font-size:26px;font-weight:700;color:#e91e8c;margin-bottom:4px}
+        .login-sub{color:#999;font-size:13px;margin-bottom:22px}
+        .sec{display:none}
+        label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:4px;text-align:left}
+        input,select,textarea{width:100%;padding:11px 14px;border:2px solid #f0f0f0;border-radius:10px;font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.3s;margin-bottom:11px}
+        input:focus,select:focus,textarea:focus{border-color:#e91e8c}
+        .btn-pink{background:#e91e8c;color:white;width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:.3s;margin-top:4px}
+        .btn-pink:hover{background:#c41678}
+        .btn-link{background:none;border:none;color:#e91e8c;font-size:13px;cursor:pointer;text-decoration:underline;margin-top:8px;display:block;width:100%;text-align:center}
+        .token-inp{text-align:center;font-size:28px;letter-spacing:8px;font-weight:700}
+        .assin{margin-top:18px;padding-top:12px;border-top:1px solid #f0f0f0;color:#bbb;font-size:11px;line-height:1.8}
+        .assin a{color:#bbb}
+        .info-box{background:#fff0f8;border:1px solid #ffb3d9;border-radius:10px;padding:11px 14px;font-size:13px;color:#c41678;margin-bottom:13px;text-align:left}
+        .info-v{background:#f0fff4;border-color:#b3ffcc;color:#1a7a3a}
+        .pfx{display:flex}
+        .pfx span{background:#f0f0f0;border:2px solid #f0f0f0;border-right:none;border-radius:10px 0 0 10px;padding:11px 12px;font-size:14px;color:#555;white-space:nowrap;font-weight:600}
+        .pfx input{border-radius:0 10px 10px 0!important;margin:0!important}
+        /* PAINEL */
+        #painel{display:none}
+        .nav{background:white;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(233,30,140,.1);position:sticky;top:0;z-index:100}
+        .nav-b{font-size:16px;font-weight:700;color:#e91e8c}
+        .btn-n{background:#fff0f8;border:1px solid #ffb3d9;color:#e91e8c;padding:7px 14px;border-radius:20px;font-size:13px;cursor:pointer;transition:.3s;margin-left:6px}
+        .btn-n:hover{background:#e91e8c;color:white}
+        .mgrid{display:flex;flex-wrap:wrap;gap:16px;padding:22px;max-width:1100px;margin:0 auto}
+        .mc{background:white;border:2px solid #f0f0f0;border-radius:16px;padding:22px 18px;flex:1;min-width:150px;text-align:center;cursor:pointer;transition:.3s}
+        .mc:hover{border-color:#e91e8c;transform:translateY(-3px);box-shadow:0 10px 30px rgba(233,30,140,.1)}
+        .mc .ic{font-size:34px;margin-bottom:8px}
+        .mc .mt{font-size:14px;font-weight:600}
+        .mc .ms{font-size:12px;color:#999;margin-top:3px}
+        .tela{display:none;padding:20px 22px;max-width:1100px;margin:0 auto}
+        .tt{font-size:20px;font-weight:700;margin-bottom:4px}
+        .ts{font-size:13px;color:#999;margin-bottom:20px}
+        .ln{width:40px;height:3px;background:#e91e8c;border-radius:2px;margin-bottom:7px}
+        .card{background:white;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:16px}
+        .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        @media(max-width:768px){.g2{grid-template-columns:1fr}.mgrid{padding:15px}}
+        .btn-r{background:#e91e8c;color:white;border:none;padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:.3s}
+        .btn-r:hover{background:#c41678}
+        .btn-v{background:#2ed573;color:white;border:none;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+        .btn-del{background:#ff4757;color:white;border:none;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer}
+        .btn-ed{background:#fff0f8;border:1px solid #ffb3d9;color:#e91e8c;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer}
+        .btn-out{background:none;border:2px solid #e91e8c;color:#e91e8c;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:.3s}
+        .btn-out:hover{background:#e91e8c;color:white}
+        .prow{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #f0f0f0;border-radius:10px;margin-bottom:7px;background:white;flex-wrap:wrap}
+        .prow img{width:50px;height:50px;object-fit:cover;border-radius:8px;background:#ffe0f0;flex-shrink:0}
+        .prow-i{flex:1;min-width:100px}
+        .prow-n{font-weight:600;font-size:14px}
+        .prow-c{font-size:12px;color:#999}
+        .prow-p{font-weight:700;color:#e91e8c;white-space:nowrap}
+        .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:7px;font-weight:600;margin-left:4px}
+        .tp{background:#ffe0e0;color:#ff4757}
+        .tn{background:#e0ffe8;color:#2ed573}
+        .tmv{background:#fff3cd;color:#e67e22}
+        .pid{display:inline-block;font-size:10px;background:#f0f0f0;color:#888;padding:2px 7px;border-radius:6px;font-family:monospace;margin-left:4px}
+        /* CALENDÁRIO */
+        .cal-w{background:white;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+        .cal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+        .cal-mt{font-size:17px;font-weight:700}
+        .cal-b{background:#ffe0f0;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;color:#e91e8c;font-size:15px;transition:.3s}
+        .cal-b:hover{background:#e91e8c;color:white}
+        .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+        .cal-dh{text-align:center;font-size:10px;font-weight:600;color:#bbb;padding:4px;text-transform:uppercase}
+        .cal-d{text-align:center;padding:7px 3px;border-radius:8px;font-size:12px;border:2px solid transparent;cursor:pointer;transition:.3s;position:relative;user-select:none}
+        .cal-d:hover:not(.cv):not(.cp){border-color:#e91e8c;color:#e91e8c}
+        .disp{background:#e0ffe8;color:#1a7a3a;border-color:#b3ffcc;font-weight:600}
+        .bloq{background:#f5f5f5;color:#ccc;cursor:not-allowed}
+        .cp{color:#ddd;cursor:not-allowed}
+        .cv{cursor:default}
+        .enc-b{position:absolute;top:-3px;right:-3px;background:#e91e8c;color:white;font-size:9px;border-radius:50%;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-weight:700}
+        .cheio{background:#ffe0e0!important;color:#ff4757!important;border-color:#ffb3b3!important}
+        .leg{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+        .li{display:flex;align-items:center;gap:5px}
+        .lc{width:13px;height:13px;border-radius:4px}
+        /* PEDIDOS */
+        .pedido-card{background:white;border:1px solid #f0f0f0;border-radius:12px;padding:16px;margin-bottom:10px}
+        .pedido-id{font-size:11px;font-family:monospace;background:#f0f0f0;padding:2px 8px;border-radius:6px;color:#888}
+        .pedido-prod{font-weight:700;font-size:15px;margin:6px 0 3px}
+        .pedido-info{font-size:13px;color:#777;line-height:1.6}
+        .pedido-status{display:inline-block;font-size:11px;padding:3px 10px;border-radius:10px;font-weight:600}
+        .st-novo{background:#fff3cd;color:#e67e22}
+        .st-conf{background:#e0ffe8;color:#2ed573}
+        .st-conc{background:#e0e0e0;color:#888}
+        /* PAGAMENTO */
+        .pg-c{background:white;border:2px solid #f0f0f0;border-radius:14px;padding:18px;transition:.3s}
+        .pg-c.ativo{border-color:#e91e8c;background:#fff0f8}
+        .sw{position:relative;display:inline-block;width:42px;height:22px}
+        .sw input{opacity:0;width:0;height:0}
+        .sl{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ddd;border-radius:22px;transition:.3s}
+        .sl:before{position:absolute;content:"";height:16px;width:16px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s}
+        input:checked+.sl{background:#e91e8c}
+        input:checked+.sl:before{transform:translateX(20px)}
+        .bv{background:#e0ffe8;color:#2ed573;font-size:11px;padding:2px 8px;border-radius:8px;font-weight:600}
+        .bc{background:#f0f0f0;color:#999;font-size:11px;padding:2px 8px;border-radius:8px;font-weight:600}
+        .ft{text-align:center;padding:18px;color:#bbb;font-size:12px;border-top:1px solid #f0f0f0;margin-top:30px}
+        .ft a{color:#e91e8c;text-decoration:none}
+        .notif-dot{position:absolute;top:-4px;right:-4px;background:#ff4757;color:white;font-size:10px;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-weight:700}
+        .btn-n-wrap{position:relative;display:inline-block}
+    </style>
+</head>
+<body>
+
+<!-- ═══ LOGIN ═══════════════════════════════════════════ -->
+<div id="tela-login">
+  <div class="login-card">
+    <div class="login-logo">🎀 LuLu 🎀 </div>
+    <div class="login-logo">Papelaria Personalizada </div>
+    <div class="login-sub">Painel Administrativo</div>
+
+    <div id="sec-criar" class="sec">
+      <div class="info-box">🎉 Bem-vinda! Configure o seu painel agora.</div>
+      <label>Utilizador</label><input type="text" id="n-user" placeholder="Ex: lulu">
+      <label>Senha (mín. 6 caracteres)</label><input type="password" id="n-senha" placeholder="Senha secreta">
+      <label>País / Indicativo WhatsApp</label>
+      <select id="n-pais" style="margin-bottom:6px;">
+        <option value="351">🇵🇹 Portugal (+351)</option>
+        <option value="55">🇧🇷 Brasil (+55)</option>
+        <option value="244">🇦🇴 Angola (+244)</option>
+        <option value="258">🇲🇿 Moçambique (+258)</option>
+      </select>
+      <label>Número WhatsApp</label>
+      <input type="tel" id="n-tel" placeholder="000 000 000">
+      <label>Código de Instalação</label><input type="text" id="n-cod" placeholder="Fornecido pelo suporte">
+      <hr style="border:none;border-top:1px solid #f0f0f0;margin:5px 0 13px">
+      <div class="info-box info-v">💳 Meios de Pagamento (pode alterar depois)</div>
+      <label>IBAN (opcional)</label><input type="text" id="n-iban" placeholder="PT50 0000 0000 0000 0000 0000 0">
+      <label>MBWay — sempre +351</label>
+      <div class="pfx"><span>+351</span><input type="tel" id="n-mbway" placeholder="XXX XXX XXX" style="width:100%"></div>
+      <label style="margin-top:6px;">Chave Pix (opcional)</label><input type="text" id="n-pix" placeholder="CPF, email ou chave">
+      <button class="btn-pink" onclick="criarConta()">✅ Criar Conta — Receber Código</button>
+    </div>
+
+    <div id="sec-login" class="sec">
+      <label>Utilizador</label><input type="text" id="l-user" placeholder="Ex: lulu">
+      <label>Senha</label><input type="password" id="l-senha" placeholder="Senha secreta" onkeydown="if(event.key==='Enter')tentarLogin()">
+      <button class="btn-pink" onclick="tentarLogin()">Entrar</button>
+      <button class="btn-link" onclick="suporte()">Esqueci a senha</button>
+    </div>
+
+    <div id="sec-token" class="sec">
+      <p style="color:#25d366;font-size:13px;margin-bottom:4px;" id="tok-msg">✔ Código enviado para o seu WhatsApp!</p>
+      <p style="color:#999;font-size:12px;margin-bottom:14px;">Abre o WhatsApp e digita o código de 6 dígitos.</p>
+      <input type="text" id="tok-inp" class="token-inp" maxlength="6" placeholder="______" oninput="if(this.value.length===6)verificarToken()">
+      <button class="btn-pink" onclick="verificarToken()">Verificar</button>
+      <button class="btn-link" onclick="reenviarToken()">↩ Reenviar código</button>
+    </div>
+
+    <div class="assin">
+      Desenvolvido por <strong>Marcos Ribeiro</strong><br>
+      <a href="https://wa.me/351936707337" target="_blank">Suporte: +351 936 707 337</a><br>
+      &copy; 2026 | Portfólio ADS - Código Protegido
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAINEL ═══════════════════════════════════════════ -->
+<div id="painel">
+  <div class="nav">
+    <div class="nav-b">🎀 Lulu 🎀  Admin</div>
+    <div style="display:flex;align-items:center;">
+      <div class="btn-n-wrap">
+        <button class="btn-n" onclick="irTela('tela-pedidos')" id="btn-pedidos">📋 Pedidos</button>
+        <div class="notif-dot" id="notif-badge" style="display:none;">0</div>
+      </div>
+      <button class="btn-n" onclick="irTela('tela-config')">⚙️</button>
+      <button class="btn-n" onclick="sair()">🔒 Sair</button>
+    </div>
+  </div>
+
+  <div id="menu-inicio" class="mgrid">
+    <div class="mc" onclick="irTela('tela-produtos')"><div class="ic">🎂</div><div class="mt">Produtos</div><div class="ms">Adicionar e gerir</div></div>
+    <div class="mc" onclick="irTela('tela-calendario')"><div class="ic">📅</div><div class="mt">Calendário</div><div class="ms">Disponibilidade</div></div>
+    <div class="mc" onclick="irTela('tela-pedidos')"><div class="ic">📋</div><div class="mt">Pedidos</div><div class="ms">Ver encomendas</div></div>
+    <div class="mc" onclick="irTela('tela-pagamento')"><div class="ic">💳</div><div class="mt">Pagamentos</div><div class="ms">IBAN, MBWay, Pix</div></div>
+    <div class="mc" onclick="irTela('tela-promo')"><div class="ic">🔥</div><div class="mt">Promoções</div><div class="ms">Gerir descontos</div></div>
+    <div class="mc" onclick="irTela('tela-config')"><div class="ic">⚙️</div><div class="mt">Configurações</div><div class="ms">Acesso e segurança</div></div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div id="tela-produtos" class="tela">
+    <div class="ln"></div><div class="tt">🎂 Produtos</div><div class="ts">Adiciona, edita e remove produtos</div>
+    <div class="card" style="margin-bottom:14px;">
+      <strong style="font-size:14px;">🏷️ Categorias</strong>
+      <div style="display:flex;gap:7px;margin:10px 0;flex-wrap:wrap;" id="cats-lista"></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <input type="text" id="nova-cat" placeholder="Nova categoria..." style="flex:1;min-width:140px;margin:0;">
+        <button class="btn-r" onclick="adicionarCat()" style="padding:9px 14px;">➕</button>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <strong style="font-size:14px;" id="form-t">➕ Novo Produto</strong><br><br>
+        <label>Nome</label><input type="text" id="p-nome" placeholder="Ex: Topo de Bolo Personalizado">
+        <label>Categoria</label><select id="p-cat"></select>
+        <label>Descrição</label><textarea id="p-desc" rows="2" placeholder="Descrição..."></textarea>
+        <label>Preço (€)</label><input type="text" id="p-preco" placeholder="Ex: 35,00">
+        <label>Preço Original (se promoção)</label><input type="text" id="p-preco-old" placeholder="Vazio se não for promoção">
+        <label>Foto (nome do ficheiro)</label><input type="text" id="p-img" placeholder="Ex: 1.jpeg">
+        <div style="display:flex;gap:10px;margin-bottom:11px;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-weight:400"><input type="checkbox" id="p-promo"> 🔥 Promoção</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-weight:400"><input type="checkbox" id="p-novo"> ✨ Novo</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-weight:400"><input type="checkbox" id="p-dest"> ⭐ Destaque</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-weight:400"><input type="checkbox" id="p-mv"> 🏆 Mais Vendido</label>
+        </div>
+        <button class="btn-r" style="width:100%;" onclick="salvarProd()">💾 Guardar Produto</button>
+        <button class="btn-link" style="color:#999;text-decoration:none;margin-top:6px;" onclick="limparFormP()">✕ Cancelar edição</button>
+      </div>
+      <div>
+        <strong style="font-size:14px;">📦 Produtos (<span id="tot-p">0</span>)</strong>
+        <div style="margin-top:11px;" id="lista-produtos"></div>
+      </div>
+    </div>
+    <br><button class="btn-out" onclick="voltarMenu()">← Voltar</button>
+  </div>
+
+  <!-- CALENDÁRIO -->
+  <div id="tela-calendario" class="tela">
+    <div class="ln"></div><div class="tt">📅 Calendário de Disponibilidade</div>
+    <div class="ts">Define os dias disponíveis e o limite de encomendas por dia</div>
+    <div class="g2">
+      <div>
+        <div class="cal-w">
+          <div class="cal-hd">
+            <button class="cal-b" onclick="aCm(-1)">‹</button>
+            <span class="cal-mt" id="a-cal-mes"></span>
+            <button class="cal-b" onclick="aCm(1)">›</button>
+          </div>
+          <div class="cal-g" id="a-cal-sem"></div>
+          <div class="cal-g" id="a-cal-dias"></div>
+          <div class="leg">
+            <div class="li"><div class="lc" style="background:#e0ffe8;border:1px solid #b3ffcc;"></div>Disponível</div>
+            <div class="li"><div class="lc" style="background:#ffe0e0;border:1px solid #ffb3b3;"></div>Cheio</div>
+            <div class="li"><div class="lc" style="background:#f5f5f5;"></div>Bloqueado</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:13px;">
+          <strong style="font-size:13px;">⚙️ Configurações</strong><br><br>
+          <label>Limite de encomendas por dia</label>
+          <input type="number" id="lim-d" min="1" max="99" placeholder="Ex: 5">
+          <button class="btn-r" style="width:100%;" onclick="salvarLim()">💾 Guardar Limite</button>
+          <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn-v" onclick="marcarMes('disp')" style="flex:1;font-size:12px;padding:8px;">✅ Todo mês disponível</button>
+            <button onclick="marcarMes('bloq')" style="flex:1;font-size:12px;padding:8px;background:#f0f0f0;border:none;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;">🚫 Bloquear tudo</button>
+          </div>
+          <button onclick="sincronizarCalendario()" style="width:100%;margin-top:8px;padding:10px;background:#4285f4;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;">📱 Adicionar ao Calendário do Telemóvel</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">📋 Dia: <span id="dia-txt" style="color:#e91e8c;">Clique num dia</span></strong>
+        <div id="dia-info" style="margin-top:14px;color:#999;font-size:13px;">Selecione um dia no calendário.</div>
+      </div>
+    </div>
+    <br><button class="btn-out" onclick="voltarMenu()">← Voltar</button>
+  </div>
+
+  <!-- PEDIDOS -->
+  <div id="tela-pedidos" class="tela">
+    <div class="ln"></div><div class="tt">📋 Pedidos Recebidos</div>
+    <div class="ts">Encomendas enviadas pelos clientes</div>
+    <div style="display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap;">
+      <button onclick="filtrarPed('todos')" class="btn-r" id="f-todos" style="font-size:12px;padding:8px 14px;">Todos</button>
+      <button onclick="filtrarPed('novo')" style="font-size:12px;padding:8px 14px;background:#fff3cd;border:1px solid #ffc107;color:#e67e22;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">🆕 Novos</button>
+      <button onclick="filtrarPed('confirmado')" style="font-size:12px;padding:8px 14px;background:#e0ffe8;border:1px solid #b3ffcc;color:#2ed573;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">✅ Confirmados</button>
+      <button onclick="filtrarPed('concluido')" style="font-size:12px;padding:8px 14px;background:#f0f0f0;border:none;color:#888;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">✔ Concluídos</button>
+    </div>
+    <div id="lista-pedidos"></div>
+    <br><button class="btn-out" onclick="voltarMenu()">← Voltar</button>
+  </div>
+
+  <!-- PAGAMENTOS -->
+  <div id="tela-pagamento" class="tela">
+    <div class="ln"></div><div class="tt">💳 Meios de Pagamento</div>
+    <div class="ts">Configura os dados que aparecem aos clientes</div>
+    <div class="g2">
+      <div class="pg-c" id="card-iban">
+        <div style="font-size:26px;margin-bottom:7px;">🏦</div><strong>IBAN / Transferência</strong>
+        <div style="display:flex;align-items:center;gap:9px;margin:9px 0;">
+          <label class="sw"><input type="checkbox" id="iban-on" onchange="tPag('iban')"><span class="sl"></span></label>
+          <span id="iban-b" class="bc">Inativo</span>
+        </div>
+        <label>Número IBAN</label><input type="text" id="iban-v" placeholder="PT50 0000 0000 0000 0000 0000 0">
+        <label>Titular</label><input type="text" id="iban-n" placeholder="Nome completo">
+        <button class="btn-r" style="width:100%;" onclick="sPag('iban')">💾 Guardar</button>
+      </div>
+      <div class="pg-c" id="card-mbway">
+        <div style="font-size:26px;margin-bottom:7px;">📱</div><strong>MBWay — sempre +351</strong>
+        <div style="display:flex;align-items:center;gap:9px;margin:9px 0;">
+          <label class="sw"><input type="checkbox" id="mbway-on" onchange="tPag('mbway')"><span class="sl"></span></label>
+          <span id="mbway-b" class="bc">Inativo</span>
+        </div>
+        <label>Número (sempre +351)</label>
+        <div class="pfx"><span>+351</span><input type="tel" id="mbway-v" placeholder="XXX XXX XXX" style="width:100%;margin:0!important;border-radius:0 10px 10px 0!important;border-left:none!important;"></div>
+        <label style="margin-top:8px;">Nome</label><input type="text" id="mbway-n" placeholder="Nome">
+        <button class="btn-r" style="width:100%;margin-top:4px;" onclick="sPag('mbway')">💾 Guardar</button>
+      </div>
+      <div class="pg-c" id="card-pix">
+        <div style="font-size:26px;margin-bottom:7px;">⚡</div><strong>Pix</strong>
+        <div style="display:flex;align-items:center;gap:9px;margin:9px 0;">
+          <label class="sw"><input type="checkbox" id="pix-on" onchange="tPag('pix')"><span class="sl"></span></label>
+          <span id="pix-b" class="bc">Inativo</span>
+        </div>
+        <label>Chave Pix</label><input type="text" id="pix-v" placeholder="CPF, email ou chave">
+        <label>Titular</label><input type="text" id="pix-n" placeholder="Nome">
+        <button class="btn-r" style="width:100%;" onclick="sPag('pix')">💾 Guardar</button>
+      </div>
+      <div class="pg-c" id="card-dinheiro">
+        <div style="font-size:26px;margin-bottom:7px;">💵</div><strong>Pagamento na Entrega</strong>
+        <div style="display:flex;align-items:center;gap:9px;margin:9px 0;">
+          <label class="sw"><input type="checkbox" id="dinheiro-on" onchange="tPag('dinheiro')"><span class="sl"></span></label>
+          <span id="dinheiro-b" class="bc">Inativo</span>
+        </div>
+        <p style="font-size:13px;color:#777;margin-bottom:11px;">Aceitar pagamento em dinheiro ou MB na entrega.</p>
+        <button class="btn-r" style="width:100%;" onclick="sPag('dinheiro')">💾 Guardar</button>
+      </div>
+    </div>
+    <br><button class="btn-out" onclick="voltarMenu()">← Voltar</button>
+  </div>
+
+  <!-- PROMOÇÕES -->
+  <div id="tela-promo" class="tela">
+    <div class="ln"></div><div class="tt">🔥 Promoções</div>
+    <div class="ts">Produtos marcados como promoção aparecem em destaque</div>
+    <div class="card" id="lista-promos"></div>
+    <br><button class="btn-out" onclick="voltarMenu()">← Voltar</button>
+  </div>
+
+  <!-- CONFIG -->
+  <div id="tela-config" class="tela">
+    <div class="ln"></div><div class="tt">⚙️ Configurações</div>
+    <div class="ts">Alterar credenciais de acesso</div>
+    <div class="card" style="max-width:420px;">
+      <strong>Alterar Acesso</strong>
+      <p style="color:#ff4757;font-size:12px;margin:7px 0 13px;">⚠️ Ao alterar, todos os dispositivos perderão a confiança.</p>
+      <label>Novo Utilizador</label><input type="text" id="cfg-u" placeholder="Novo utilizador">
+      <label>Nova Senha</label><input type="password" id="cfg-s" placeholder="Nova senha">
+      <label>País</label>
+      <select id="cfg-p" style="margin-bottom:6px;">
+        <option value="351">🇵🇹 Portugal (+351)</option>
+        <option value="55">🇧🇷 Brasil (+55)</option>
+        <option value="244">🇦🇴 Angola (+244)</option>
+        <option value="258">🇲🇿 Moçambique (+258)</option>
+      </select>
+      <label>Novo WhatsApp</label><input type="tel" id="cfg-t" placeholder="934 411 167">
+      <button class="btn-r" style="width:100%;" onclick="alterarCreds()">💾 Guardar</button>
+    </div>
+    <br><button class="btn-out" onclick="voltarMenu()">← Voltar</button>
+  </div>
+
+  <div class="ft">
+    Desenvolvido por <strong>Marcos Ribeiro</strong> |
+    <a href="https://wa.me/351936707337" target="_blank">Suporte: +351 936 707 337</a> |
+    &copy; 2026 | Portfólio ADS - Código Protegido
+  </div>
+</div>
+
+<script>
+const COD="LULU2026";
+let tokG="",userM=localStorage.getItem('lU')||"",senhaM=localStorage.getItem('lS')||"",dispC=localStorage.getItem('lD')||"nao",editId=null,aCalA,aCalM,dSel=null,filtPed='todos';
+
+window.onload=()=>{
+  if(!userM||!senhaM) mostSec('sec-criar');
+  else mostSec('sec-login');
+  atualizarBadge();
+};
+
+function mostSec(id){['sec-criar','sec-login','sec-token'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById(id).style.display='block';}
+
+// ── CRIAR CONTA ──
+function criarConta(){
+  const cod=document.getElementById('n-cod').value.trim();
+  if(cod!==COD){alert("❌ Código de instalação inválido!\nContacte o suporte: +351 936 707 337");return;}
+  const user=document.getElementById('n-user').value.trim();
+  const senha=document.getElementById('n-senha').value.trim();
+  const pais=document.getElementById('n-pais').value;
+  const tel=document.getElementById('n-tel').value.trim().replace(/\D/g,'');
+  if(!user||!senha||!tel){alert("Preenche utilizador, senha e WhatsApp!");return;}
+  if(senha.length<6){alert("Senha mínimo 6 caracteres!");return;}
+  const telFull=pais+tel;
+  localStorage.setItem('lU',user);localStorage.setItem('lS',senha);localStorage.setItem('lT',telFull);
+  const iban=document.getElementById('n-iban').value.trim();
+  const mbway=document.getElementById('n-mbway').value.trim().replace(/\D/g,'');
+  const pix=document.getElementById('n-pix').value.trim();
+  if(iban){localStorage.setItem('lIban',iban);localStorage.setItem('lIbanA','1');}
+  if(mbway){localStorage.setItem('lMbway','351'+mbway);localStorage.setItem('lMbwayA','1');}
+  if(pix){localStorage.setItem('lPix',pix);localStorage.setItem('lPixA','1');}
+  userM=user;senhaM=senha;
+  tokG=String(Math.floor(100000+Math.random()*900000));
+  envTok(telFull);
+  mostSec('sec-token');
+  document.getElementById('tok-msg').textContent='✔ Conta criada! Confirma o teu WhatsApp com o código enviado.';
+}
+
+// ── LOGIN ──
+function tentarLogin(){
+  const u=document.getElementById('l-user').value.trim();
+  const s=document.getElementById('l-senha').value.trim();
+  if(u!==userM||s!==senhaM){alert("❌ Credenciais inválidas!");return;}
+  if(dispC==='sim') desbloquear();
+  else{tokG=String(Math.floor(100000+Math.random()*900000));envTok(localStorage.getItem('lT')||'351934411167');mostSec('sec-token');}
+}
+
+function envTok(tel){
+  tel=tel.replace(/\D/g,'');
+  const msg=`🔒 *Lulu Papelaria*\n\nCódigo de verificação: *${tokG}*\n\nNão partilhe este código.`;
+  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function reenviarToken(){tokG=String(Math.floor(100000+Math.random()*900000));envTok(localStorage.getItem('lT')||'351934411167');alert("Novo código enviado!");}
+
+function verificarToken(){
+  const d=document.getElementById('tok-inp').value.trim();
+  if(d.length<6)return;
+  if(d===tokG){
+    const c=confirm("✅ Código correto!\n\nMarcar este dispositivo como confiável?\n(Próximas entradas sem token)");
+    if(c){localStorage.setItem('lD','sim');dispC='sim';}
+    desbloquear();
+  }else{alert("❌ Código incorreto!");document.getElementById('tok-inp').value='';}
+}
+
+function desbloquear(){
+  document.getElementById('tela-login').style.display='none';
+  document.getElementById('painel').style.display='block';
+  carregarProds();preencherSel();carregarCats();carregarPags();initACal();atualizarBadge();
+}
+
+function sair(){location.reload();}
+function suporte(){window.open(`https://wa.me/351936707337?text=${encodeURIComponent('Olá! Preciso de suporte para o painel Lulu Papelaria.')}`,'_blank');}
+
+// ── NAVEGAÇÃO ──
+function irTela(id){
+  document.getElementById('menu-inicio').style.display='none';
+  document.querySelectorAll('.tela').forEach(t=>t.style.display='none');
+  document.getElementById(id).style.display='block';
+  if(id==='tela-produtos'){carregarProds();preencherSel();carregarCats();}
+  if(id==='tela-pagamento')carregarPags();
+  if(id==='tela-promo')carregarPromos();
+  if(id==='tela-calendario')initACal();
+  if(id==='tela-pedidos')carregarPedidos();
+}
+
+function voltarMenu(){document.querySelectorAll('.tela').forEach(t=>t.style.display='none');document.getElementById('menu-inicio').style.display='flex';}
+
+// ── PRODUTOS ──
+function getP(){return JSON.parse(localStorage.getItem('luluProdutos')||'[]');}
+function getC(){return JSON.parse(localStorage.getItem('luluCats')||'["Topo de Bolo","Agenda","Convites","Caixinhas","Lembranças"]');}
+function getMV(){return JSON.parse(localStorage.getItem('luluMV')||'[]');}
+
+function preencherSel(){
+  const s=document.getElementById('p-cat');if(!s)return;
+  const ic={'Topo de Bolo':'🎂','Agenda':'📓','Convites':'💌','Caixinhas':'🎁','Lembranças':'✨'};
+  s.innerHTML=getC().map(c=>`<option value="${c}">${ic[c]||'🏷️'} ${c}</option>`).join('');
+}
+
+function carregarCats(){
+  const l=document.getElementById('cats-lista');if(!l)return;
+  const ic={'Topo de Bolo':'🎂','Agenda':'📓','Convites':'💌','Caixinhas':'🎁','Lembranças':'✨'};
+  l.innerHTML=getC().map(c=>`<div style="background:#fff0f8;border:1px solid #ffb3d9;border-radius:18px;padding:5px 11px;font-size:13px;display:flex;align-items:center;gap:5px;">${ic[c]||'🏷️'} ${c}<button onclick="removerCat('${c}')" style="background:none;border:none;color:#ff4757;cursor:pointer;font-size:14px;padding:0;">×</button></div>`).join('');
+}
+
+function adicionarCat(){
+  const inp=document.getElementById('nova-cat');const n=inp.value.trim();if(!n)return;
+  const c=getC();if(c.includes(n)){alert("Já existe!");return;}
+  c.push(n);localStorage.setItem('luluCats',JSON.stringify(c));inp.value='';carregarCats();preencherSel();
+}
+
+function removerCat(n){
+  if(!confirm(`Remover "${n}"?`))return;
+  localStorage.setItem('luluCats',JSON.stringify(getC().filter(c=>c!==n)));carregarCats();preencherSel();
+}
+
+function gerarPID(){return 'LULU-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substr(2,3).toUpperCase();}
+
+function salvarProd(){
+  const nome=document.getElementById('p-nome').value.trim();
+  let preco=document.getElementById('p-preco').value.trim();
+  if(!nome||!preco){alert("Preenche nome e preço!");return;}
+  if(!preco.includes('€'))preco='€ '+preco;
+  let po=document.getElementById('p-preco-old').value.trim();
+  if(po&&!po.includes('€'))po='€ '+po;
+  const prod={
+    id:editId||(Math.max(0,...getP().map(p=>p.id))+1),
+    pid:editId?getP().find(p=>p.id===editId)?.pid||gerarPID():gerarPID(),
+    nome,cat:document.getElementById('p-cat').value,
+    desc:document.getElementById('p-desc').value.trim(),
+    preco,precoOld:po,img:document.getElementById('p-img').value.trim()||'1.jpeg',
+    promo:document.getElementById('p-promo').checked,
+    novo:document.getElementById('p-novo').checked,
+    destaque:document.getElementById('p-dest').checked,
+  };
+  let ps=getP();
+  if(editId)ps=ps.map(p=>p.id===editId?prod:p);else ps.push(prod);
+  localStorage.setItem('luluProdutos',JSON.stringify(ps));
+  let mv=getMV();
+  if(document.getElementById('p-mv').checked&&!mv.includes(prod.id))mv.push(prod.id);
+  else if(!document.getElementById('p-mv').checked)mv=mv.filter(x=>x!==prod.id);
+  localStorage.setItem('luluMV',JSON.stringify(mv));
+  limparFormP();carregarProds();alert("✅ Produto guardado!");
+}
+
+function limparFormP(){
+  ['p-nome','p-desc','p-preco','p-preco-old','p-img'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  ['p-promo','p-novo','p-dest','p-mv'].forEach(id=>{const e=document.getElementById(id);if(e)e.checked=false;});
+  editId=null;document.getElementById('form-t').textContent='➕ Novo Produto';
+}
+
+function carregarProds(){
+  const ps=getP();const mv=getMV();const l=document.getElementById('lista-produtos');const t=document.getElementById('tot-p');
+  if(!l)return;if(t)t.textContent=ps.length;
+  if(ps.length===0){l.innerHTML='<p style="color:#bbb;text-align:center;padding:20px;">Nenhum produto ainda.</p>';return;}
+  l.innerHTML=ps.map(p=>`<div class="prow"><img src="${p.img}" onerror="this.style.background='#ffe0f0';this.src=''"><div class="prow-i"><div class="prow-n">${p.nome}${p.promo?'<span class="tag tp">Promo</span>':''}${p.novo?'<span class="tag tn">Novo</span>':''}${mv.includes(p.id)?'<span class="tag tmv">🏆</span>':''}<span class="pid">${p.pid||'—'}</span></div><div class="prow-c">${p.cat}</div></div><div class="prow-p">${p.preco}</div><button class="btn-ed" onclick="editarP(${p.id})">✏️</button><button class="btn-del" onclick="removerP(${p.id})">🗑️</button></div>`).join('');
+}
+
+function editarP(id){
+  const p=getP().find(x=>x.id===id);if(!p)return;
+  editId=id;const mv=getMV();
+  document.getElementById('p-nome').value=p.nome;document.getElementById('p-cat').value=p.cat;
+  document.getElementById('p-desc').value=p.desc||'';document.getElementById('p-preco').value=p.preco;
+  document.getElementById('p-preco-old').value=p.precoOld||'';document.getElementById('p-img').value=p.img||'';
+  document.getElementById('p-promo').checked=p.promo;document.getElementById('p-novo').checked=p.novo;
+  document.getElementById('p-dest').checked=p.destaque;document.getElementById('p-mv').checked=mv.includes(id);
+  document.getElementById('form-t').textContent='✏️ Editar Produto';
+  document.getElementById('p-nome').scrollIntoView({behavior:'smooth'});
+}
+
+function removerP(id){if(!confirm("Remover produto?"))return;localStorage.setItem('luluProdutos',JSON.stringify(getP().filter(p=>p.id!==id)));carregarProds();}
+
+// ── CALENDÁRIO ADMIN ──
+function getDisp(){return JSON.parse(localStorage.getItem('luluDispCal')||'{}');}
+function getEnc(){return JSON.parse(localStorage.getItem('luluEncCal')||'{}');}
+function getLim(){return parseInt(localStorage.getItem('luluLim')||'5');}
+
+function initACal(){
+  const h=new Date();aCalA=h.getFullYear();aCalM=h.getMonth();
+  document.getElementById('lim-d').value=getLim();renderACal();
+}
+
+function aCm(d){aCalM+=d;if(aCalM>11){aCalM=0;aCalA++;}if(aCalM<0){aCalM=11;aCalA--;}renderACal();}
+
+function renderACal(){
+  const ms=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('a-cal-mes').textContent=`${ms[aCalM]} ${aCalA}`;
+  document.getElementById('a-cal-sem').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="cal-dh">${d}</div>`).join('');
+  const h=new Date();h.setHours(0,0,0,0);
+  const pd=new Date(aCalA,aCalM,1).getDay();
+  const dm=new Date(aCalA,aCalM+1,0).getDate();
+  const disp=getDisp();const enc=getEnc();const lim=getLim();
+  const c=document.getElementById('a-cal-dias');c.innerHTML='';
+  for(let i=0;i<pd;i++){const d=document.createElement('div');d.className='cal-d cv';c.appendChild(d);}
+  for(let d=1;d<=dm;d++){
+    const dt=new Date(aCalA,aCalM,d);
+    const k=`${aCalA}-${String(aCalM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const el=document.createElement('div');
+    const pass=dt<h;const eD=disp[k]===true;const nE=enc[k]||0;const cheio=nE>=lim;
+    let cl='cal-d';
+    if(pass)cl+=' cp';
+    else if(eD&&cheio)cl+=' cheio';
+    else if(eD)cl+=' disp';
+    else cl+=' bloq';
+    el.className=cl;el.textContent=d;
+    if(nE>0){const b=document.createElement('div');b.className='enc-b';b.textContent=nE;el.appendChild(b);}
+    if(!pass)el.onclick=()=>selDiaA(k,d);
+    c.appendChild(el);
+  }
+}
+
+function selDiaA(k,d){
+  dSel=k;
+  const ms=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const[ano,mes,dia]=k.split('-');
+  document.getElementById('dia-txt').textContent=`${dia} de ${ms[parseInt(mes)-1]} de ${ano}`;
+  const disp=getDisp();const enc=getEnc();const lim=getLim();
+  const eD=disp[k]===true;const nE=enc[k]||0;
+  document.getElementById('dia-info').innerHTML=`
+    <div style="margin-bottom:10px;">Estado: <strong style="color:${eD?'#2ed573':'#ff4757'}">${eD?'✅ Disponível':'🚫 Bloqueado'}</strong></div>
+    <div style="margin-bottom:13px;font-size:13px;color:#555;">Encomendas: <strong style="color:#e91e8c;">${nE}/${lim}</strong></div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <button onclick="togDia('${k}',true)" style="flex:1;background:#e0ffe8;border:1px solid #b3ffcc;color:#1a7a3a;padding:9px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">✅ Disponível</button>
+      <button onclick="togDia('${k}',false)" style="flex:1;background:#f0f0f0;border:none;color:#777;padding:9px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">🚫 Bloquear</button>
+    </div>`;
+}
+
+function togDia(k,v){const d=getDisp();d[k]=v;localStorage.setItem('luluDispCal',JSON.stringify(d));renderACal();selDiaA(k,k.split('-')[2]);}
+
+function salvarLim(){
+  const v=parseInt(document.getElementById('lim-d').value);
+  if(!v||v<1){alert("Número válido!");return;}
+  localStorage.setItem('luluLim',v);alert(`✅ Limite de ${v} encomendas/dia guardado!`);renderACal();
+}
+
+function marcarMes(acao){
+  const d=getDisp();const dm=new Date(aCalA,aCalM+1,0).getDate();const h=new Date();h.setHours(0,0,0,0);
+  for(let i=1;i<=dm;i++){
+    const dt=new Date(aCalA,aCalM,i);
+    if(dt>=h){const k=`${aCalA}-${String(aCalM+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;d[k]=(acao==='disp');}
+  }
+  localStorage.setItem('luluDispCal',JSON.stringify(d));renderACal();
+}
+
+function sincronizarCalendario(){
+  const disp=getDisp();const dias=Object.entries(disp).filter(([k,v])=>v).map(([k])=>k);
+  if(dias.length===0){alert("Nenhum dia disponível para sincronizar!");return;}
+  // Gera ICS com todos os dias disponíveis
+  let ics="BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Lulu Papelaria//PT\nCALSCALE:GREGORIAN\n";
+  dias.forEach(k=>{
+    const[ano,mes,dia]=k.split('-');
+    const dt=`${ano}${mes}${dia}`;
+    ics+=`BEGIN:VEVENT\nUID:lulu-${k}@papelaria\nDTSTART;VALUE=DATE:${dt}\nDTEND;VALUE=DATE:${dt}\nSUMMARY:🎀 Lulu — Disponível para Encomendas\nDESCRIPTION:Dia disponível para receber encomendas na Lulu Papelaria\nEND:VEVENT\n`;
+  });
+  ics+="END:VCALENDAR";
+  const blob=new Blob([ics],{type:'text/calendar'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='lulu-disponibilidade.ics';a.click();
+  URL.revokeObjectURL(url);
+  alert("📅 Ficheiro .ics descarregado!\n\nAbre-o no telemóvel para adicionar ao calendário.\n\niOS: abre e confirma 'Adicionar todos'\nAndroid: abre com Google Calendar");
+}
+
+// ── PEDIDOS ──
+function getPedidos(){return JSON.parse(localStorage.getItem('luluPedidos')||'[]');}
+
+function atualizarBadge(){
+  const novos=getPedidos().filter(p=>p.status==='novo').length;
+  const b=document.getElementById('notif-badge');
+  if(b){b.style.display=novos>0?'flex':'none';b.textContent=novos;}
+}
+
+function carregarPedidos(){
+  const peds=getPedidos();
+  const lista=document.getElementById('lista-pedidos');if(!lista)return;
+  const filtrados=filtPed==='todos'?peds:peds.filter(p=>p.status===filtPed);
+  if(filtrados.length===0){lista.innerHTML='<div class="card" style="text-align:center;color:#bbb;padding:30px;">Nenhum pedido encontrado.</div>';return;}
+  lista.innerHTML=filtrados.slice().reverse().map(p=>`
+    <div class="pedido-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span class="pedido-id">#${p.id}</span>
+          <span class="pedido-status ${p.status==='novo'?'st-novo':p.status==='confirmado'?'st-conf':'st-conc'}" style="margin-left:8px;">${p.status==='novo'?'🆕 Novo':p.status==='confirmado'?'✅ Confirmado':'✔ Concluído'}</span>
+        </div>
+        <div style="font-size:12px;color:#bbb;">${p.data}</div>
+      </div>
+      <div class="pedido-prod">${p.produto}</div>
+      <div class="pedido-info">
+        👤 ${p.nome} | 📱 ${p.tel}<br>
+        📅 Data pedida: <strong>${p.dataPedida||'—'}</strong><br>
+        ${p.cor?'🎨 Cor: '+p.cor+'<br>':''}
+        ${p.tamanho?'📏 Tamanho: '+p.tamanho+'<br>':''}
+        ${p.detalhes?'✏️ '+p.detalhes:''}
+      </div>
+      <div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;">
+        <button onclick="mudarStatus('${p.id}','confirmado')" style="background:#e0ffe8;border:1px solid #b3ffcc;color:#1a7a3a;padding:7px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">✅ Confirmar</button>
+        <button onclick="mudarStatus('${p.id}','concluido')" style="background:#f0f0f0;border:none;color:#777;padding:7px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">✔ Concluído</button>
+        <button onclick="responderCliente('${p.id}')" style="background:#25d366;color:white;border:none;padding:7px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;"><i class="fab fa-whatsapp"></i> Responder</button>
+        <button onclick="removerPedido('${p.id}')" style="background:#ffe0e0;border:1px solid #ffb3b3;color:#ff4757;padding:7px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+function filtrarPed(f){filtPed=f;carregarPedidos();}
+
+function mudarStatus(id,st){
+  let peds=getPedidos();peds=peds.map(p=>p.id===id?{...p,status:st}:p);
+  localStorage.setItem('luluPedidos',JSON.stringify(peds));carregarPedidos();atualizarBadge();
+}
+
+function responderCliente(id){
+  const p=getPedidos().find(x=>x.id===id);if(!p)return;
+  const tel=p.tel.replace(/\D/g,'');
+  const msg=`Olá ${p.nome}! 🎀\n\nO teu pedido *#${p.id}* foi recebido com sucesso!\n\n🎂 Produto: ${p.produto}\n📅 Data: ${p.dataPedida||'—'}\n\nEntrarei em contacto em breve para confirmar os detalhes. Obrigada! 💕`;
+  window.open(`https://wa.me/351${tel.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function removerPedido(id){if(!confirm("Remover pedido?"))return;localStorage.setItem('luluPedidos',JSON.stringify(getPedidos().filter(p=>p.id!==id)));carregarPedidos();atualizarBadge();}
+
+// ── PAGAMENTOS ──
+function carregarPags(){
+  ['iban','mbway','pix','dinheiro'].forEach(m=>{
+    const K=m[0].toUpperCase()+m.slice(1);
+    const at=localStorage.getItem(`l${K}A`)==='1';
+    const cb=document.getElementById(`${m}-on`);const b=document.getElementById(`${m}-b`);const c=document.getElementById(`card-${m}`);
+    if(cb)cb.checked=at;if(b){b.textContent=at?'Ativo':'Inativo';b.className=at?'bv':'bc';}if(c)c.classList.toggle('ativo',at);
+    const v=document.getElementById(`${m}-v`);const n=document.getElementById(`${m}-n`);
+    if(v)v.value=localStorage.getItem(`l${K}`)||'';if(n)n.value=localStorage.getItem(`l${K}N`)||'';
+  });
+}
+
+function tPag(m){
+  const K=m[0].toUpperCase()+m.slice(1);const at=document.getElementById(`${m}-on`).checked;
+  localStorage.setItem(`l${K}A`,at?'1':'0');
+  const b=document.getElementById(`${m}-b`);const c=document.getElementById(`card-${m}`);
+  if(b){b.textContent=at?'Ativo':'Inativo';b.className=at?'bv':'bc';}if(c)c.classList.toggle('ativo',at);
+}
+
+function sPag(m){
+  const K=m[0].toUpperCase()+m.slice(1);
+  const v=document.getElementById(`${m}-v`);const n=document.getElementById(`${m}-n`);
+  let val=v?v.value.trim():'';
+  if(m==='mbway'){val=val.replace(/\D/g,'');val='351'+val;}
+  if(v)localStorage.setItem(`l${K}`,val);if(n)localStorage.setItem(`l${K}N`,n.value.trim());
+  localStorage.setItem(`l${K}A`,document.getElementById(`${m}-on`).checked?'1':'0');
+  alert(`✅ ${K==='Dinheiro'?'Pagamento na entrega':K} guardado!`);
+}
+
+function carregarPromos(){
+  const l=document.getElementById('lista-promos');if(!l)return;
+  const ps=getP().filter(p=>p.promo);
+  if(ps.length===0){l.innerHTML='<p style="color:#bbb;text-align:center;padding:20px;">Nenhum produto em promoção.</p>';return;}
+  l.innerHTML=ps.map(p=>`<div class="prow"><img src="${p.img}" onerror="this.style.background='#ffe0f0';this.src=''"><div class="prow-i"><div class="prow-n">${p.nome}</div><div class="prow-c">De ${p.precoOld||'—'} por ${p.preco}</div></div><button class="btn-ed" onclick="irTela('tela-produtos');editarP(${p.id})">✏️ Editar</button></div>`).join('');
+}
+
+function alterarCreds(){
+  const u=document.getElementById('cfg-u').value.trim();const s=document.getElementById('cfg-s').value.trim();
+  const p=document.getElementById('cfg-p').value;const t=document.getElementById('cfg-t').value.trim().replace(/\D/g,'');
+  if(!u||!s||!t){alert("Preenche todos os campos!");return;}
+  localStorage.setItem('lU',u);localStorage.setItem('lS',s);localStorage.setItem('lT',p+t);
+  localStorage.removeItem('lD');userM=u;senhaM=s;dispC='nao';
+  alert("✅ Credenciais atualizadas!");
+}
+</script>
+</body>
+</html>
